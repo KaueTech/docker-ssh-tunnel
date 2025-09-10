@@ -1,0 +1,17 @@
+networks:
+  dockeasy:
+    external: true
+services:
+  ssh-tunnel:
+    build: .
+    container_name: reverse-tunnel
+    restart: unless-stopped
+    networks:
+      - dockeasy
+    environment:
+      SSH_USER: "${DOCKEASY_SSH_TUNNEL_USER:-root}"        # usuário da VPS
+      SSH_HOST: "${DOCKEASY_SSH_TUNNEL_HOST}"  # IP ou domínio da VPS
+      RS_SERVICES: |
+        nginx:443:8443;
+    volumes:
+      - ./data/ssh:/root/.ssh
